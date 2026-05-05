@@ -6,6 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Pyrolite" Version="5.0.0" />
+    <PackageReference Include="Razorvine.Pyrolite" Version="5.0.1" />
   </ItemGroup>
 </Project>
