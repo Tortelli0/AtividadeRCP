@@ -1,5 +1,9 @@
 import Pyro4
 
+# necessario para compatibilidade com o cliente C# (Pyrolite)
+Pyro4.config.SERIALIZERS_ACCEPTED = {"serpent", "json", "marshal", "pickle"}
+Pyro4.config.SERIALIZER = "serpent"
+
 @Pyro4.expose
 class Servico:
     def ValidaCPF(self, cpf):
