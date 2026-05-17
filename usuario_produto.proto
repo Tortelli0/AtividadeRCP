@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package usuarios_produtos;
+
+// ===== Mensagem vazia para Listar =====
+message ListarRequest {}
+
+// ===== USUARIO =====
+message Usuario {
+    int32 id = 1;
+    string nome = 2;
+    int32 idade = 3;
+}
+
+message AdicionarUsuarioRequest {
+    string nome = 1;
+    int32 idade = 2;
+}
+
+message EditarUsuarioRequest {
+    int32 id = 1;
+    string nome = 2;
+    int32 idade = 3;
+}
+
+message BuscarUsuarioRequest {
+    int32 id = 1;
+}
+
+message ExcluirUsuarioRequest {
+    int32 id = 1;
+}
+
+message UsuarioResponse {
+    bool sucesso = 1;
+    string mensagem = 2;
+    Usuario usuario = 3;
+}
+
+message ListarUsuariosResponse {
+    repeated Usuario usuarios = 1;
+}
+
+// ===== PRODUTO =====
+message Produto {
+    int32 id = 1;
+    string descricao = 2;
+    double valor = 3;
+}
+
+message AdicionarProdutoRequest {
+    string descricao = 1;
+    double valor = 2;
+}
+
+message EditarProdutoRequest {
+    int32 id = 1;
+    string descricao = 2;
+    double valor = 3;
+}
+
+message BuscarProdutoRequest {
+    int32 id = 1;
+}
+
+message ExcluirProdutoRequest {
+    int32 id = 1;
+}
+
+message ProdutoResponse {
+    bool sucesso = 1;
+    string mensagem = 2;
+    Produto produto = 3;
+}
+
+message ListarProdutosResponse {
+    repeated Produto produtos = 1;
+}
+
+message StatusResponse {
+    bool sucesso = 1;
+    string mensagem = 2;
+}
+
+// ===== SERVICOS =====
+service UsuarioService {
+    rpc Adicionar(AdicionarUsuarioRequest) returns (UsuarioResponse);
+    rpc Editar(EditarUsuarioRequest) returns (UsuarioResponse);
+    rpc Listar(ListarRequest) returns (ListarUsuariosResponse);
+    rpc Excluir(ExcluirUsuarioRequest) returns (StatusResponse);
+}
+
+service ProdutoService {
+    rpc Adicionar(AdicionarProdutoRequest) returns (ProdutoResponse);
+    rpc Editar(EditarProdutoRequest) returns (ProdutoResponse);
+    rpc Listar(ListarRequest) returns (ListarProdutosResponse);
+    rpc Excluir(ExcluirProdutoRequest) returns (StatusResponse);
+}
